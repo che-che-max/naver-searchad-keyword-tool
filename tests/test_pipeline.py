@@ -189,6 +189,36 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse(summary["billing"]["enabled"])
         self.assertTrue(any("not configured" in line for line in rec.logs))
 
+    def test_charging_configured_flag_overrides_env_detection(self):
+        rec = Recorder()
+        charged = []
+
+        async def charge(row):
+            charged.append(row["keyword"])
+            return True
+
+        summary = asyncio.run(
+            process(
+                {
+                    "mode": "live",
+                    "keywords": ["선크림"],
+                    "includeRelated": False,
+                    "naverCustomerId": "123",
+                    "naverAccessLicense": "lic",
+                    "naverSecretKey": "sec",
+                },
+                push_rows=rec.push_rows,
+                set_summary=rec.set_summary,
+                charge_found_row=charge,
+                log=rec.log,
+                fetch_fn=lambda hints: [dict(SAMPLE_ITEM, relKeyword=h) for h in hints],
+                env={},
+                charging_configured=True,
+            )
+        )
+        self.assertEqual(charged, ["선크림"])
+        self.assertTrue(summary["billing"]["enabled"])
+
     def test_missing_credentials_raises_input_error(self):
         rec = Recorder()
         with self.assertRaises(InputError):

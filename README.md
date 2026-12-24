@@ -197,7 +197,7 @@ The Actor is designed for Apify's **pay-per-event** model (events defined in `.a
 
 ```bash
 pip install -r requirements.txt          # apify SDK 4.x (only needed to run the Actor)
-python -m unittest discover -s tests -v  # 42 unit / pipeline tests, stdlib-only for core
+python -m unittest discover -s tests -v  # 43 unit / pipeline tests, stdlib-only for core
 
 # Local mock run using the Apify SDK's local storage
 mkdir -p storage/key_value_stores/default

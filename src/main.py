@@ -52,6 +52,7 @@ async def process(
     log: LogFn | None = None,
     fetch_fn: FetchFn | None = None,
     env: dict[str, str] | None = None,
+    charging_configured: bool | None = None,
 ) -> dict[str, Any]:
     """Run the full pipeline for one Actor run and return the summary.
 
@@ -115,11 +116,9 @@ async def process(
         "billedEvents": 0,
         "limitReached": False,
     }
-    should_charge = (
-        mode == "live"
-        and charge_found_row is not None
-        and _charging_configured(env)
-    )
+    if charging_configured is None:
+        charging_configured = _charging_configured(env)
+    should_charge = mode == "live" and charge_found_row is not None and charging_configured
     if should_charge and charge_found_row is not None:
         billing["enabled"] = True
         for row in rows:
@@ -157,6 +156,7 @@ async def process(
 
 
 def _charging_configured(env: dict[str, str]) -> bool:
+    """Fallback check for local runs / tests (env-var based)."""
     test_flag = str(env.get("ACTOR_TEST_PAY_PER_EVENT", "")).strip().lower() in ("1", "true", "yes", "on")
     if test_flag:
         return True
@@ -165,6 +165,19 @@ def _charging_configured(env: dict[str, str]) -> bool:
         return False
     stripped = pricing.strip()
     return stripped not in ("", "{}", "null")
+
+
+def _actor_charging_configured() -> bool:
+    """Ask the Apify SDK whether this run has pay-per-event pricing for our event."""
+    try:
+        pricing = Actor.get_charging_manager().get_pricing_info()
+    except Exception:  # pragma: no cover - defensive
+        return False
+    if pricing is None or getattr(pricing, "pricing_model", None) != "PAY_PER_EVENT":
+        return False
+    pricing_per_event = getattr(pricing, "pricing_per_event", None)
+    events = getattr(pricing_per_event, "actor_charge_events", None) or {}
+    return "keyword-result" in events
 
 
 async def main() -> None:
@@ -191,6 +204,7 @@ async def main() -> None:
                 set_summary=set_summary,
                 charge_found_row=charge_found_row,
                 log=Actor.log.info,
+                charging_configured=_actor_charging_configured(),
             )
             if summary.get("stats", {}).get("seedsNotFound", 0) and not summary.get("stats", {}).get("foundRows", 0):
                 Actor.log.warning(
