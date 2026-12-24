@@ -1,0 +1,116 @@
+{
+    "$schema": "https://apify.com/schemas/v1/input.ide.json",
+    "title": "Naver SearchAd Keyword Tool input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "keywords": {
+            "sectionCaption": "1. Keywords",
+            "sectionDescription": "Enter up to 1,000 Korean keywords, one per line. Naver removes spaces and upper-cases Latin letters automatically; duplicates are merged.",
+            "title": "Seed keywords",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Seed keywords to look up with Naver's SearchAd keyword tool (GET /keywordstool). Example: 선크림, 캠핑의자, 여행용 캐리어. Not required in mock mode.",
+            "prefill": ["선크림", "캠핑의자"],
+            "example": ["선크림", "캠핑의자", "여행용 캐리어"],
+            "maxItems": 1000
+        },
+        "mode": {
+            "title": "Run mode",
+            "type": "string",
+            "editor": "select",
+            "enum": ["live", "mock"],
+            "enumTitles": [
+                "Live — call Naver SearchAd API (requires your own API key)",
+                "Mock / dry-run — bundled sample data, no API key, no network call"
+            ],
+            "default": "live",
+            "description": "Live mode calls https://api.searchad.naver.com/keywordstool with your own Naver SearchAd API credentials. Mock mode uses deterministic sample data so you can test the Actor, input and output without a Naver account; every mock row is labelled dataSource=\"mock\" and mock=true."
+        },
+        "includeRelated": {
+            "title": "Include related keywords",
+            "type": "boolean",
+            "default": true,
+            "description": "Also output Naver's related keyword suggestions for each seed keyword. When enabled, one Naver request is sent per seed so related keywords are attributed to the right seed. When disabled, up to 5 seeds share one request (5x fewer API calls)."
+        },
+        "maxRelatedPerKeyword": {
+            "title": "Max related keywords per seed",
+            "type": "integer",
+            "default": 20,
+            "minimum": 0,
+            "maximum": 500,
+            "description": "How many related keyword rows to keep for each seed keyword after filtering and sorting. Set 0 to keep none (seed rows are still returned)."
+        },
+        "sortRelatedBy": {
+            "title": "Sort related keywords by",
+            "type": "string",
+            "editor": "select",
+            "enum": ["volume", "relevance"],
+            "enumTitles": [
+                "Monthly search volume (highest first)",
+                "Naver relevance order"
+            ],
+            "default": "volume",
+            "description": "Sorting applies before maxRelatedPerKeyword and minMonthlySearches filtering of related keywords."
+        },
+        "relatedMustContainSeed": {
+            "title": "Only long-tail variants (must contain the seed)",
+            "type": "boolean",
+            "default": false,
+            "description": "Keep only related keywords that contain the seed keyword (after removing spaces), e.g. 선크림 → 무기자차선크림, 선크림추천."
+        },
+        "minMonthlySearches": {
+            "title": "Minimum monthly searches (PC + mobile)",
+            "type": "integer",
+            "default": 0,
+            "minimum": 0,
+            "description": "Drop related keywords whose combined PC + mobile monthly searches are below this number. Seed keywords are always returned, even when Naver has no data (found=false)."
+        },
+        "includeLowVolume": {
+            "title": "Include keywords below 10 searches (PC and mobile)",
+            "type": "boolean",
+            "default": true,
+            "description": "Naver returns the string \"< 10\" when a device's rolling 30-day count is below 10. When disabled, keywords where BOTH PC and mobile are \"< 10\" are dropped from the related list. Low-volume rows always carry pcLowVolume / mobileLowVolume flags and raw values."
+        },
+        "naverCustomerId": {
+            "sectionCaption": "2. Naver SearchAd API credentials (BYOK — live mode only)",
+            "sectionDescription": "Create an API license at searchad.naver.com → Tools (도구) → API Manager (API 사용 관리). Use these credentials only for your own Naver search ad account (or an advertiser account you are authorized to manage). The access license and secret key are stored as encrypted secret inputs and are never written to logs.",
+            "title": "Customer ID (X-Customer)",
+            "type": "string",
+            "editor": "textfield",
+            "description": "The CUSTOMER_ID shown in the Naver SearchAd API Manager. Not secret on its own, but required together with the access license and secret key.",
+            "example": "1234567"
+        },
+        "naverAccessLicense": {
+            "title": "Access license (X-API-KEY)",
+            "type": "string",
+            "editor": "textfield",
+            "isSecret": true,
+            "description": "The access license (액세스 라이선스) from the Naver SearchAd API Manager. Encrypted as a secret input; used only for this run and never logged."
+        },
+        "naverSecretKey": {
+            "title": "Secret key (X-Signature)",
+            "type": "string",
+            "editor": "textfield",
+            "isSecret": true,
+            "description": "The secret key (비밀 키) from the Naver SearchAd API Manager. It is used only to compute the HMAC-SHA256 X-Signature header; it is encrypted as a secret input, never logged and never included in output."
+        },
+        "requestDelayMs": {
+            "sectionCaption": "3. Advanced — rate limits and retries",
+            "title": "Delay between Naver API requests (ms)",
+            "type": "integer",
+            "default": 250,
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Pause between consecutive Naver API requests. Naver does not publish its per-account / per-IP rate limits and returns HTTP 429 without Retry-After. Raise this value (e.g. 1000) if you see 429 errors on large runs."
+        },
+        "maxRetries": {
+            "title": "Max retries on HTTP 429 / 5xx / network errors",
+            "type": "integer",
+            "default": 4,
+            "minimum": 0,
+            "maximum": 8,
+            "description": "Number of retries with exponential backoff and jitter. 400 and 401/403 responses are never retried because they need a fix in the input or credentials."
+        }
+    }
+}

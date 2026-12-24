@@ -1,0 +1,116 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "keyword": {"type": "string", "description": "Keyword as Naver reports it: whitespace removed, Latin letters upper-cased."},
+            "seedKeyword": {"type": "string", "description": "The input seed keyword this row belongs to (as entered)."},
+            "isSeed": {"type": "boolean", "description": "true for input seed keywords, false for Naver related keyword suggestions."},
+            "found": {"type": "boolean", "description": "false when Naver returned no keyword data for a seed keyword (no counts are filled in that case)."},
+            "monthlySearchesPc": {"type": ["integer", "null"], "description": "Monthly PC searches. Values Naver reports as \"< 10\" are counted as 0 and flagged in pcLowVolume; the raw value is kept in monthlySearchesPcRaw."},
+            "monthlySearchesMobile": {"type": ["integer", "null"], "description": "Monthly mobile searches (same low-volume handling as PC)."},
+            "monthlySearchesTotal": {"type": ["integer", "null"], "description": "monthlySearchesPc + monthlySearchesMobile."},
+            "monthlySearchesPcRaw": {"type": ["string", "null"], "description": "Raw Naver monthlyPcQcCnt value, e.g. \"24130\" or \"< 10\"."},
+            "monthlySearchesMobileRaw": {"type": ["string", "null"], "description": "Raw Naver monthlyMobileQcCnt value."},
+            "pcLowVolume": {"type": ["boolean", "null"], "description": "true when Naver reported PC searches below 10 (\"< 10\")."},
+            "mobileLowVolume": {"type": ["boolean", "null"], "description": "true when Naver reported mobile searches below 10 (\"< 10\")."},
+            "lowVolume": {"type": ["boolean", "null"], "description": "true when PC or mobile is below 10."},
+            "mobileShare": {"type": ["number", "null"], "description": "Share of mobile searches (0 to 1); null when total searches are 0."},
+            "avgMonthlyClicksPc": {"type": ["number", "null"], "description": "Average monthly ad clicks on PC."},
+            "avgMonthlyClicksMobile": {"type": ["number", "null"], "description": "Average monthly ad clicks on mobile."},
+            "avgMonthlyClicksTotal": {"type": ["number", "null"], "description": "PC + mobile average monthly ad clicks."},
+            "ctrPc": {"type": ["number", "null"], "description": "Naver average PC ad click-through rate, in percent."},
+            "ctrMobile": {"type": ["number", "null"], "description": "Naver average mobile ad click-through rate, in percent."},
+            "estimatedCtrPercent": {"type": ["number", "null"], "description": "Weighted CTR computed as (avgMonthlyClicksTotal / monthlySearchesTotal) x 100; null when total searches are 0."},
+            "competition": {"type": ["string", "null"], "description": "Naver ad competition (PC 기준 compIdx) mapped to low / medium / high / unknown."},
+            "competitionRaw": {"type": ["string", "null"], "description": "Raw Naver compIdx value (낮음 / 중간 / 높음)."},
+            "competitionScore": {"type": ["integer", "null"], "description": "Numeric competition: low=1, medium=2, high=3."},
+            "avgAdsShown": {"type": ["number", "null"], "description": "Naver plAvgDepth: average number of ads shown on the PC results page."},
+            "dataSource": {"type": "string", "description": "naver-searchad-keywordstool (live) or mock (synthetic sample data)."},
+            "mock": {"type": "boolean", "description": "true when the row contains synthetic mock data."},
+            "fetchedAt": {"type": "string", "description": "UTC timestamp when the data was fetched."},
+            "note": {"type": "string", "description": "Present on not-found seed rows."}
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Keyword overview",
+            "transformation": {
+                "fields": [
+                    "keyword",
+                    "seedKeyword",
+                    "isSeed",
+                    "found",
+                    "monthlySearchesTotal",
+                    "monthlySearchesPc",
+                    "monthlySearchesMobile",
+                    "mobileShare",
+                    "competition",
+                    "competitionScore",
+                    "avgMonthlyClicksTotal",
+                    "estimatedCtrPercent",
+                    "avgAdsShown",
+                    "lowVolume",
+                    "dataSource",
+                    "fetchedAt"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "keyword": {"label": "Keyword"},
+                    "seedKeyword": {"label": "Seed"},
+                    "isSeed": {"label": "Seed row"},
+                    "found": {"label": "Found"},
+                    "monthlySearchesTotal": {"label": "Searches (total)"},
+                    "monthlySearchesPc": {"label": "PC"},
+                    "monthlySearchesMobile": {"label": "Mobile"},
+                    "mobileShare": {"label": "Mobile share"},
+                    "competition": {"label": "Competition"},
+                    "competitionScore": {"label": "Competition score"},
+                    "avgMonthlyClicksTotal": {"label": "Avg clicks (total)"},
+                    "estimatedCtrPercent": {"label": "Est. CTR %"},
+                    "avgAdsShown": {"label": "Avg ads shown"},
+                    "lowVolume": {"label": "Low volume"},
+                    "dataSource": {"label": "Source"},
+                    "fetchedAt": {"label": "Fetched at"}
+                }
+            }
+        },
+        "all": {
+            "title": "All fields (CSV-ready)",
+            "transformation": {
+                "fields": [
+                    "keyword",
+                    "seedKeyword",
+                    "isSeed",
+                    "found",
+                    "monthlySearchesPc",
+                    "monthlySearchesMobile",
+                    "monthlySearchesTotal",
+                    "monthlySearchesPcRaw",
+                    "monthlySearchesMobileRaw",
+                    "pcLowVolume",
+                    "mobileLowVolume",
+                    "lowVolume",
+                    "mobileShare",
+                    "avgMonthlyClicksPc",
+                    "avgMonthlyClicksMobile",
+                    "avgMonthlyClicksTotal",
+                    "ctrPc",
+                    "ctrMobile",
+                    "estimatedCtrPercent",
+                    "competition",
+                    "competitionRaw",
+                    "competitionScore",
+                    "avgAdsShown",
+                    "dataSource",
+                    "mock",
+                    "fetchedAt",
+                    "note"
+                ]
+            },
+            "display": {"component": "table"}
+        }
+    }
+}

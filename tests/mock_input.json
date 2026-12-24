@@ -1,0 +1,10 @@
+{
+    "keywords": ["선크림", "캠핑의자", "여행용 캐리어"],
+    "mode": "mock",
+    "includeRelated": true,
+    "maxRelatedPerKeyword": 10,
+    "sortRelatedBy": "volume",
+    "relatedMustContainSeed": false,
+    "minMonthlySearches": 0,
+    "includeLowVolume": true
+}

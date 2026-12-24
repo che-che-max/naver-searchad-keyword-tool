@@ -1,0 +1,7 @@
+{
+    "keyword-result": {
+        "eventTitle": "Keyword result",
+        "eventDescription": "One found keyword row (seed or related) with Naver SearchAd search volume data. Not charged for not-found seeds or in mock mode.",
+        "eventPriceUsd": 0.002
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+    "actorSpecification": 1,
+    "name": "naver-searchad-keyword-tool",
+    "title": "Naver SearchAd Keyword Tool (네이버 검색광고 키워드)",
+    "description": "Naver SearchAd keyword tool: monthly PC/mobile search volume, ad competition, average clicks, CTR and related keywords for up to 1,000 seed keywords. Bring your own Naver SearchAd API key (BYOK). Includes a free mock/dry-run mode.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "python-start"
+    },
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 256,
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 1024,
+    "usesStandbyMode": false
+}
