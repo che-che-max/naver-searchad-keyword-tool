@@ -211,6 +211,7 @@ Source layout:
 ```
 .actor/actor.json           actor definition
 .actor/input_schema.json    input UI + validation (credentials marked isSecret)
+.actor/output_schema.json   output links (dataset results + SUMMARY record)
 .actor/dataset_schema.json  dataset fields + table views
 .actor/pay_per_event.json   pay-per-event pricing definition
 Dockerfile                  apify/actor-python:3.12

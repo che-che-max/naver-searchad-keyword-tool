@@ -1,0 +1,20 @@
+{
+    "$schema": "https://apify.com/schemas/v1/output.ide.json",
+    "actorOutputSchemaVersion": 1,
+    "title": "Output schema of the Naver SearchAd Keyword Tool",
+    "description": "Keyword result rows in the default dataset and the JSON run summary stored in the default key-value store under the SUMMARY record.",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Keyword results",
+            "description": "One flat row per keyword (seed rows and related keyword suggestions) with monthly PC/mobile search volume, ad competition, average monthly clicks, CTR and related metadata. Available as JSON, CSV, Excel and XML through the dataset API. In Apify Console the table can be switched between the overview and all-fields views defined in dataset_schema.json.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run summary",
+            "description": "JSON run summary stored as the SUMMARY record in the default key-value store: stats (seeds requested/found, row counts, API calls), totals (search volume, average clicks, estimated CTR, mobile share), competitionCounts, topSeedsBySearches, topKeywordsBySearches, applied options and billing (enabled, billedEvents, limitReached).",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}
