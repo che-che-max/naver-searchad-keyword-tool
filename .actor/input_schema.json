@@ -25,7 +25,7 @@
                 "Mock / dry-run — bundled sample data, no API key, no network call"
             ],
             "default": "live",
-            "description": "Live mode calls https://api.searchad.naver.com/keywordstool with your own Naver SearchAd API credentials. Mock mode uses deterministic sample data so you can test the Actor, input and output without a Naver account; every mock row is labelled dataSource=\"mock\" and mock=true."
+            "description": "Live mode calls https://api.searchad.naver.com/keywordstool with your own Naver SearchAd API credentials. Mock mode uses deterministic sample data so you can test the Actor, input and output without a Naver account; every mock row is labeled dataSource=\"mock\" and mock=true. Switch from mock to live by adding your naverCustomerId, naverAccessLicense and naverSecretKey."
         },
         "includeRelated": {
             "title": "Include related keywords",

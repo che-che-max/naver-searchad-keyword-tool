@@ -13,7 +13,7 @@ Get **monthly Naver search volume (PC and mobile), ad competition, average month
 Naver's **Search Ad API Terms of Service (effective 2026-11-04)** limit how `/keywordstool` data may be used. Naver's official API team confirmed the following in public answers (naver/searchad-apidoc GitHub issues #1532, #1550, #1552, #1558, #1560, Nov–Dec 2026):
 
 - API data may be used **only for managing search ads of your own advertiser account or an advertiser account you are authorized to manage** (Art. 2(15), 7(4), 9(4)).
-- It may **not** be used for market research, product selection/sourcing, product-name or tag optimisation, blog/SEO content planning, or industry/brand statistics — even internally or free of charge.
+- It may **not** be used for market research, product selection/sourcing, product-name or tag optimization, blog/SEO content planning, or industry/brand statistics — even internally or free of charge.
 - It may **not** be provided, published or leaked to any third party, including external AI services (Art. 9(9)).
 - Access licenses and secret keys must not be shared with third parties (Art. 5).
 - Do not scrape the keyword tool web page; use the API only (Art. 7(6)).
@@ -36,13 +36,15 @@ The Naver credentials you enter are marked as **secret inputs** (`isSecret: true
   - `includeRelated: true` → one request per seed so related keywords are attributed to the right seed
 - **CSV / JSON / Excel friendly**: one flat row per keyword, stable English field names, no nested objects
 - **Run summary** in the default key-value store under `SUMMARY`: totals, competition breakdown, top keywords by searches, API call count
-- **Mock / dry-run mode**: deterministic sample data with no API key and no network call — every row is labelled `dataSource: "mock"` and `mock: true`
+- **Mock / dry-run mode**: deterministic sample data with no API key and no network call — every row is labeled `dataSource: "mock"` and `mock: true`
 - **Clear error messages**: missing credentials tells you exactly which of the three values is missing and where to find it; 403 is never retried and explains what to check; 429 retries with exponential backoff + jitter and suggests raising `requestDelayMs`
 - **Rate-limit friendly**: configurable delay between requests, capped exponential backoff, `hintKeywords` chunking
 
 ---
 
 ## Quick start
+
+**First time here?** Run with `"mode": "mock"` — it needs no Naver account and shows the input form, output columns and `SUMMARY` record. When you are ready for real data, switch `"mode"` to `"live"` and paste your three Naver SearchAd API values in section 2 of the form (see step 2 below).
 
 ### 1) Try it without a Naver account (mock / dry-run)
 
